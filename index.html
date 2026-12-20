@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>सनातन गाथा — Festival Video Planner</title>
+<style>body{font-family:system-ui,sans-serif;background:#1a0b2e;color:#fff;margin:0;padding:24px}h1{color:#ffd54f}.card{background:#2d1650;border:1px solid #6a3fb5;border-radius:16px;padding:18px;margin:14px 0}button{background:#ff8f00;border:0;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer}input,select{padding:10px;border-radius:8px;border:0;margin:4px}.done{opacity:.55;text-decoration:line-through}</style></head>
+<body><h1>🙏 सनातन गाथा — Festival Video Planner</h1>
+<p>Apne devotional YouTube channel ke liye tyohar, puja samay aur video plan ek jagah rakho.</p>
+<div class="card"><h2>📅 Aane wale tyohar</h2><ul id="festivals"></ul></div>
+<div class="card"><h2>🎬 Naya video plan add karo</h2>
+<input id="title" placeholder="Video title"><input id="date" type="date">
+<select id="type"><option>Shorts</option><option>3 minute katha</option><option>Community post</option></select>
+<button onclick="addPlan()">Add karo</button><ul id="plans"></ul></div>
+<script>
+const festivals=[["21 Dec 2026","Som Pradosh Vrat — puja 5:36 PM se 8:13 PM"],["23 Dec 2026","Margashirsha Purnima"],["25 Dec 2026","Tulsi Pujan Diwas"]];
+document.getElementById('festivals').innerHTML=festivals.map(f=>`<li><b>${f[0]}</b> — ${f[1]}</li>`).join('');
+let plans=JSON.parse(localStorage.getItem('plans')||'[]');
+function render(){document.getElementById('plans').innerHTML=plans.map((p,i)=>`<li class="${p.done?'done':''}">${p.date} — ${p.title} (${p.type}) <button onclick="toggle(${i})">✓</button></li>`).join('');localStorage.setItem('plans',JSON.stringify(plans));}
+function addPlan(){const t=document.getElementById('title').value,d=document.getElementById('date').value,ty=document.getElementById('type').value;if(!t||!d)return alert('Title aur date dono do');plans.push({title:t,date:d,type:ty,done:false});render();}
+function toggle(i){plans[i].done=!plans[i].done;render();}render();
+</script></body></html>
